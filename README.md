@@ -1,142 +1,135 @@
-# 🤖 DIO Agent
+# GuardAI — Agente Inteligente para Cibersegurança e Análise de Vulnerabilidades
 
-> Seu mentor com Inteligência Artificial para aprender mais e melhor na [DIO](https://dio.me).
+O **GuardAI** é um mentor de segurança defensiva criado como projeto do **Bootcamp Santander — Cibersegurança do Zero à Prática**, da DIO. Ele parte do DIO Agent e ajuda estudantes a entender falhas, priorizar riscos, revisar código e verificar correções.
 
-O **DIO Agent** é um agente de IA que acompanha você na sua jornada de estudos. Ele conhece as experiências da DIO (Bootcamps, Formações, Cursos, Desafios e muito mais) e ajuda você a estudar, praticar e planejar a sua carreira.
+**O desenvolvimento e os testes demonstrados foram realizados com o OpenAI Codex integrado ao Visual Studio Code.** Na implementação apresentada pela professora Isadora, o papel de harness é desempenhado pelo Hermes. O uso do Codex demonstra que a configuração em Markdown do DIO Agent pode ser reaproveitada em outro harness. [Repositório original da DIO](https://github.com/digitalinnovationone/dio-agent) · [Extensão do Codex](https://developers.openai.com/codex/ide)
 
-Você não precisa saber programar nem instalar nada complicado. Em **3 passos**, o seu mentor está pronto para usar.
+## Objetivos
 
----
+- Ensinar a identificar uma vulnerabilidade e explicar seu impacto com base no código e no cenário de uso.
+- Demonstrar como corrigir e verificar uma falha de injeção SQL em um exemplo Python com SQLite.
+- Orientar revisões defensivas de código com recomendações priorizadas e um checklist antes do deploy.
 
-## ✨ Três palavras para começar
+## Tecnologias utilizadas
 
-- 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
-- 🖥️ **Harness:** é o programa onde o agente roda. O agente é o mentor, e o harness é a sala onde vocês se encontram. O mesmo mentor atende em salas diferentes, por isso o DIO Agent funciona em vários harnesses.
-- 🧩 **Skill:** é uma habilidade do agente, descrita em um guia passo a passo. Você não precisa chamar a skill: o agente percebe o que você precisa e usa a certa sozinho.
+| Tecnologia | Papel no projeto |
+| --- | --- |
+| OpenAI Codex e Visual Studio Code | Ambiente de interação, leitura do projeto e validação local. |
+| Markdown e frontmatter YAML | Instruções do agente, persona, base de conhecimento e metadados das skills. |
+| Python e SQLite | Exemplo de autenticação e validação funcional com um banco temporário. |
+| Git e GitHub | Versionamento e publicação do projeto. |
 
-Esses e outros termos estão no [Glossário](docs/glossary.md).
+## Arquitetura e funcionamento
 
----
+O harness é o ambiente que executa o agente e fornece acesso ao contexto do projeto. O Codex lê o [AGENTS.md](AGENTS.md), que define a identidade do GuardAI e orienta a escolha da skill. A partir do pedido, o agente consulta o guia correspondente e os materiais de apoio. O [módulo Python](agent/app.py) é o exemplo de código revisado. [Como o Codex lê o AGENTS.md](https://developers.openai.com/codex/guides/agents-md)
 
-## 🚀 Comece em 3 passos
+Nenhum modelo de IA foi treinado ou ajustado. A especialização foi feita com engenharia de prompts, instruções em Markdown, persona, skills e uma base de conhecimento contextual.
 
-### 1️⃣ Instale um harness
+### Persona e base de conhecimento
 
-Recomendamos o **Google Antigravity**, que tem limites de uso generosos para quem está começando. Mas qualquer harness da lista funciona: escolha um e siga a instalação da documentação oficial dele.
+A [persona](agent/persona.md) mantém a abordagem de mentoria da DIO e orienta o agente a explicar os riscos e as correções em português, de acordo com o nível do estudante. A base de [Fundamentos de Segurança](agent/knowledge/security-basics.md) cobre vulnerabilidade, ameaça, risco, confidencialidade, integridade e disponibilidade. O contexto original segue nos guias sobre a [plataforma DIO](agent/knowledge/dio-platform.md) e suas [experiências educacionais](agent/knowledge/learning-experiences.md).
 
-| Harness | Documentação oficial |
-|---------|----------------------|
-| Google Antigravity (recomendado) | https://antigravity.google/docs |
-| Claude Code | https://code.claude.com/docs |
-| Codex | https://developers.openai.com/codex |
-| OpenCode | https://opencode.ai/docs |
-| Hermes | https://hermes-agent.nousresearch.com/docs |
+### Skills
 
-### 2️⃣ Baixe o DIO Agent e abra no harness
+| Skill | Quando usar |
+| --- | --- |
+| [Vulnerability Analysis](skills/vulnerability-analysis/README.md) | Avaliar uma falha específica, explicar seu impacto, classificar a severidade e orientar a mitigação. |
+| [Secure Code Review](skills/secure-code-review/README.md) | Revisar código ou um diff, apontar práticas inseguras e possíveis exposições de dados, priorizar correções e preparar um checklist de deploy. |
+| [Plano de estudos](skills/study-plan/SKILL.md) | Organizar uma trilha de estudos. |
+| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Receber orientação gradual em um desafio. |
+| [Explicar conceito](skills/explain-concept/SKILL.md) | Aprender um conceito com exemplos. |
+| [Pesquisa na web](skills/web-search/SKILL.md) | Conferir informações atualizadas em fontes externas. |
+| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Receber feedback sobre portfólio e GitHub. |
+| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Escolher um próximo passo nas formações da DIO. |
 
-Baixe este repositório do jeito mais simples para você:
+### Diferenciais do GuardAI
 
-- **Com Git:** no terminal, rode `git clone https://github.com/digitalinnovationone/dio-agent.git`
-- **Sem Git:** no topo desta página, clique no botão verde **Code**, depois em **Download ZIP**, e extraia a pasta.
+O GuardAI acrescenta duas rotinas defensivas à mentoria original. A primeira aprofunda a investigação de uma vulnerabilidade conhecida ou suspeita. A segunda revisa um conjunto de mudanças sob a perspectiva de AppSec e DevSecOps. A demonstração registra o diagnóstico e a reanálise do login no Codex para mostrar como esse fluxo funciona no VS Code.
 
-Depois, abra no harness a pasta do projeto, a que tem o arquivo `AGENTS.md` (pelo Git, ela se chama `dio-agent`; pelo .zip, `dio-agent-main`). O harness lê esse arquivo sozinho, e o agente já sabe quem é: o seu mentor de estudos da DIO.
+## Como usar no VS Code
 
-### 3️⃣ Converse
+1. Abra a cópia deste projeto no VS Code pela pasta que contém o arquivo `AGENTS.md`.
+2. Instale a extensão oficial do OpenAI Codex e entre na sua conta conforme a documentação. [Guia da extensão](https://developers.openai.com/codex/ide)
+3. Inicie uma conversa, abra o arquivo que deseja revisar e indique a skill e o escopo no pedido. Use um dos prompts abaixo para começar.
 
-Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [modelos de prompt](#-modelos-de-prompt) abaixo: quanto mais contexto você dá, melhor o agente ajuda.
+### Prompts para testar as skills
 
----
+**Vulnerability Analysis**
 
-## 🧩 As skills do agente
+> Use Vulnerability Analysis para revisar defensivamente agent/app.py. Explique como a consulta ao SQLite é construída e como a senha é verificada. Classifique os riscos encontrados e indique quais conclusões dependem do banco ou da interface que chama a função. Preserve o arquivo.
 
-| Skill | Para que serve | Experimente pedir |
-|-------|----------------|-------------------|
-| [Plano de estudos](skills/study-plan/SKILL.md) | Organiza o que estudar, em que ordem e em quanto tempo | "Quero concluir este Bootcamp em 2 meses, me ajuda?" |
-| [Destravar desafio](skills/unblock-challenge/SKILL.md) | Conduz você até a solução de um desafio, sem dar a resposta pronta | "Travei nesse desafio, me ajuda?" |
-| [Explicar conceito](skills/explain-concept/SKILL.md) | Explica conceitos de forma simples, com analogias e exemplos | "Não entendi o que é uma API." |
-| [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
-| [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
-| [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+**Secure Code Review**
 
-A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
+> Use Secure Code Review para revisar agent/app.py como parte de uma preparação para deploy. Examine autenticação, entradas, logs e tratamento de falhas. Cite arquivo e linha, classifique cada achado e inclua um checklist com os itens verificados e pendentes. Preserve o arquivo.
 
----
+## Estrutura de diretórios
 
-## 📝 Modelos de prompt
-
-Copie, preencha o que está entre colchetes e envie. Não precisa de formato perfeito: o agente pede mais detalhes se precisar.
-
-**🗺️ Plano de estudos**
-
-```
-Quero montar um plano de estudos.
-- Meu objetivo: [ex: ser dev back-end, concluir um Bootcamp]
-- O que quero fazer na DIO: [link ou nome do Bootcamp, Formação, Aceleração ou Carreira]
-- O que já tenho: [um plano de ação ou de estudos, se tiver]
-- Meu nível hoje: [iniciante, intermediário, avançado]
-- Tempo disponível: [ex: 1 hora por dia, de segunda a sexta]
-```
-
-**🔓 Destravar desafio**
-
-```
-Estou travado em um Desafio de [Código, Projeto ou Criativo] da DIO.
-- O que o desafio pede: [cole o enunciado ou, no Desafio de Projeto, o link do repositório do desafio]
-- Onde eu travei: [explique o ponto da dificuldade]
-- Meu código ou repositório: [cole o código ou o link, se tiver]
-Me ajuda a destravar sem dar a resposta pronta.
-```
-
-**💡 Explicar conceito**
-
-```
-Me explica o conceito de [ex: API, laço de repetição, herança].
-- Meu nível: [nunca vi, já ouvi falar, quero aprofundar]
-```
-
-**🧭 Caminho AI Builder**
-
-```
-Quero escolher meu próximo passo na Carreira AI Builder.
-- O que quero construir com IA: [ex: um produto para o meu negócio, um software, agentes que automatizam processos, ainda não sei]
-- Minha experiência com programação: [nenhuma, o básico, trabalho com desenvolvimento]
-- Meu objetivo: [ex: mudar de carreira, tirar uma ideia do papel]
-```
-
----
-
-## 🔄 Mantenha o DIO Agent atualizado
-
-O DIO Agent evolui com o tempo. Se você usou Git, rode `git pull` no terminal, dentro da pasta (ou peça para o próprio agente rodar). Se baixou o .zip, baixe de novo.
-
----
-
-## 🗂️ Estrutura do repositório
-
-```
-dio-agent/
-├── README.md                Este guia
-├── AGENTS.md                Definição do agente (lida pelo harness)
-├── CLAUDE.md                Atalho para o Claude Code
+```text
+.
+├── AGENTS.md
+├── CLAUDE.md
+├── README.md
 ├── agent/
-│   ├── persona.md           A personalidade e o tom do agente
-│   └── knowledge/           O que o agente sabe sobre a DIO
-├── skills/                  Uma pasta por skill, cada uma com o seu SKILL.md
-└── docs/
-    ├── glossary.md          Glossário de termos
-    └── youcom-mcp.md        Como conectar a busca do You.com
+│   ├── app.py
+│   ├── persona.md
+│   └── knowledge/
+│       ├── dio-platform.md
+│       ├── learning-experiences.md
+│       └── security-basics.md
+├── docs/
+├── images/
+│   ├── 01-vulnerability-analysis.webp
+│   └── 02-sql-injection-fixed.webp
+└── skills/
+    ├── vulnerability-analysis/
+    ├── secure-code-review/
+    └── demais pastas das skills originais
 ```
 
----
+## Demonstração prática e evidências
 
-## 🤝 Contribua
+### 1. Identificação da vulnerabilidade
 
-Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um pull request.
+Na versão inicial, a consulta interpolava usuário e senha no SQL. O Codex classificou a **injeção SQL como alta** porque o código liberava o acesso sempre que a consulta retornava uma linha. A comparação direta com a coluna de senha também indicava possível armazenamento em texto claro, classificado como alto se confirmado. A leitura do código, por si só, deixou o conteúdo do banco legado em aberto.
 
----
+![Codex apontando injeção SQL de severidade alta e indício de senhas em texto claro](images/01-vulnerability-analysis.webp)
 
-## 💬 Sobre este projeto
+*Figura 1. O Codex identifica a causa da injeção SQL no login e registra o possível armazenamento inseguro de senhas.*
 
-O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
+### 2. Correção e reanálise
 
-Bons estudos, e vem com a gente. 🚀
+O [código corrigido](agent/app.py) usa `WHERE username = ?` e passa o nome como parâmetro. A função lê o hash de senha e verifica a credencial separadamente com PBKDF2-HMAC-SHA-256, 600 mil iterações e salt aleatório por senha.
+
+Na reanálise, a validação com um SQLite temporário confirmou cinco cenários. O login aceitou um usuário com apóstrofo no nome e a senha correta. Acesso foi negado com senha incorreta, usuário inexistente, registro de hash inválido e banco ausente.
+
+![Codex confirmando a correção da injeção SQL e relatando a validação com SQLite temporário](images/02-sql-injection-fixed.webp)
+
+*Figura 2. A reanálise confirma a parametrização do SQL, resume os cenários testados e registra as verificações pendentes da integração.*
+
+## Aprendizados
+
+- Parâmetros preservam a fronteira entre dados de entrada e instruções SQL.
+- Armazenamento seguro de senhas e parametrização tratam riscos diferentes e exigem verificações próprias.
+- Uma correção no código, os testes locais e os controles da implantação dão evidências sobre partes diferentes do sistema.
+
+## Limitações
+
+- O login corrigido espera `usuarios.username` único e `usuarios.password_hash` do tipo BLOB. A migração de contas existentes, o tratamento de cópias antigas e a integração com cadastro ou redefinição permanecem pendentes de validação.
+- A limitação de tentativas depende da interface que chama o login. O teste local cobre a função com dados sintéticos.
+- As skills orientam a revisão. A qualidade dos achados depende do código e do contexto disponíveis, e as hipóteses sobre produção exigem confirmação.
+
+## Créditos e referências
+
+Projeto educacional derivado do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), criado pela Digital Innovation One para apoiar estudantes.
+
+- [DIO](https://dio.me)
+- [OpenAI Codex no VS Code](https://developers.openai.com/codex/ide)
+- [Documentação do sqlite3](https://docs.python.org/3/library/sqlite3.html)
+- [CWE-89 — SQL Injection](https://cwe.mitre.org/data/definitions/89.html)
+- [OWASP — SQL Injection Prevention](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
+- [OWASP — Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [Guia para criar skills neste projeto](skills/README.md)
+
+## Autor
+
+**Matheus Rattes** · [GitHub](https://github.com/rattes-matheus) · [LinkedIn](https://linkedin.com/in/matheus-rattes-9a4023379/) · [Portfólio](https://matheus-rattes.vercel.app/)
